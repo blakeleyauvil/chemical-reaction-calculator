@@ -76,8 +76,9 @@ def calculator(state: State, reaction: str = "") -> Page:
 
     return Page(state, [
         Header("Enter Masses"),
+        "Make Sure You Put a Decimal for your Mass\n",
         "Reaction: " + state.reaction,
-        "Mass of Reactant 1 (g):",
+        "\nMass of Reactant 1 (g):",
         TextBox("mass1"),
         "Mass of Reactant 2 (g):",
         TextBox("mass2"),
@@ -178,10 +179,10 @@ def results(state: State) -> Page:
     return Page(state, [
         Header("Results"),
         "Reaction: " + result.name,
-        "Limiting Reactant: " + result.limiting_reactant,
-        "Theoretical Yield: " +
+        "\nLimiting Reactant: " + result.limiting_reactant,
+        "\nTheoretical Yield: " +
             str(round(result.theoretical_yield, 2)) + " g",
-        "Percent Yield: " +
+        "\nPercent Yield: " +
             str(round(result.percent_yield, 2)) + "%",
         Button("Save Result", save_result),
         Button("New Calculation", select_reaction),
