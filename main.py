@@ -216,12 +216,12 @@ def history(state: State) -> Page:
         content.append("No saved calculations.")
 
     for result in state.history:
-        content.append("Reaction: " + result.name)
-        content.append("Limiting: " + result.limiting_reactant)
+        content.append("Reaction: " + result.name + "\n")
+        content.append("Limiting: " + result.limiting_reactant + "\n")
         content.append("Theoretical Yield: " +
-                       str(round(result.theoretical_yield, 2)) + " g")
+                       str(round(result.theoretical_yield, 2)) + " g" + "\n")
         content.append("Percent Yield: " +
-                       str(round(result.percent_yield, 2)) + "%")
+                       str(round(result.percent_yield, 2)) + "%" + "\n")
 
     content.append(Button("Clear History", clear_history))
     content.append(Button("Home", index))
@@ -247,4 +247,3 @@ start_server(State(
     "", 0.0, 0.0, 0.0, [],
     Result("", "", 0.0, 0.0)
 ))
-
