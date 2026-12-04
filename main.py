@@ -1,4 +1,3 @@
-
 from drafter import *
 from dataclasses import dataclass
 from bakery import assert_equal
@@ -6,7 +5,15 @@ from bakery import assert_equal
 
 @dataclass
 class Result:
-    """Stores the results of a chemical reaction calculation."""
+    """
+    Stores the results of a chemical reaction calculation.
+
+    Attributes:
+        name (str): The name of the chemical reaction.
+        limiting_reactant (str): The limiting reactant of the reaction.
+        theoretical_yield (float): The theoretical yield in grams.
+        percent_yield (float): The percent yield of the reaction.
+    """
     name: str
     limiting_reactant: str
     theoretical_yield: float
@@ -15,7 +22,17 @@ class Result:
 
 @dataclass
 class State:
-    """Stores information used throughout the website."""
+    """
+    Stores information used throughout the website.
+
+    Attributes:
+        reaction (str): The selected chemical reaction.
+        reactant1_mass (float): The mass of the first reactant in grams.
+        reactant2_mass (float): The mass of the second reactant in grams.
+        actual_yield (float): The actual yield in grams.
+        history (list[Result]): A list of saved calculations.
+        current_result (Result): The most recent calculation.
+    """
     reaction: str
     reactant1_mass: float
     reactant2_mass: float
@@ -26,20 +43,46 @@ class State:
 
 # Converts grams into moles
 def grams_to_moles(grams: float, molar_mass: float) -> float:
-    """Takes grams and molar mass and returns the number of moles."""
+    """
+    Takes grams and molar mass and returns the number of moles.
+
+    Args:
+        grams (float): The mass of the substance in grams.
+        molar_mass (float): The molar mass of the substance in g/mol.
+
+    Returns:
+        float: The number of moles of the substance.
+    """
     return grams / molar_mass
 
 
 # Calculates percent yield
 def percent_yield(actual: float, theoretical: float) -> float:
-    """Takes actual and theoretical yield and returns percent yield."""
+    """
+    Takes actual and theoretical yield and returns percent yield.
+
+    Args:
+        actual (float): The actual yield in grams.
+        theoretical (float): The theoretical yield in grams.
+
+    Returns:
+        float: The percent yield of the reaction.
+    """
     return actual / theoretical * 100
 
 
 # HOME PAGE
 @route
 def index(state: State) -> Page:
-    """Displays the home page with calculator and history buttons."""
+    """
+    Displays the home page with calculator and history buttons.
+
+    Args:
+        state (State): The current state of the website.
+
+    Returns:
+        Page: The home page of the website.
+    """
     return Page(state, [
         Header("Chemical Reaction Calculator"),
         "Calculate limiting reactant, theoretical yield, and percent yield.",
@@ -51,7 +94,15 @@ def index(state: State) -> Page:
 # SELECT REACTION
 @route
 def select_reaction(state: State) -> Page:
-    """Lets the user choose a balanced chemical reaction."""
+    """
+    Lets the user choose a balanced chemical reaction.
+
+    Args:
+        state (State): The current state of the website.
+
+    Returns:
+        Page: The page where the user selects a chemical reaction.
+    """
     return Page(state, [
         Header("Select a Reaction"),
         SelectBox("reaction", [
@@ -67,7 +118,19 @@ def select_reaction(state: State) -> Page:
 # CALCULATOR PAGE
 @route
 def calculator(state: State, reaction: str = "") -> Page:
-    """Displays textboxes for the user to enter reactant masses."""
+    """
+    Displays textboxes for the user to enter reactant masses.
+
+    Args:
+        state (State): The current state of the website.
+        reaction (str): The chemical reaction selected by the user.
+            Defaults to an empty string.
+
+    Returns:
+        Page: The page where the user enters reactant masses and
+            actual yield, or the reaction selection page if no
+            reaction has been selected.
+    """
     if reaction != "":
         state.reaction = reaction
 
@@ -93,7 +156,20 @@ def calculator(state: State, reaction: str = "") -> Page:
 @route
 def calculate(state: State, mass1: str,
               mass2: str, actual: str) -> Page:
-    """Uses the entered masses to calculate the reaction yields."""
+    """
+    Uses the entered masses to calculate the limiting reactant,
+    theoretical yield, and percent yield.
+
+    Args:
+        state (State): The current state of the website.
+        mass1 (str): The mass of the first reactant entered by the user.
+        mass2 (str): The mass of the second reactant entered by the user.
+        actual (str): The actual yield entered by the user.
+
+    Returns:
+        Page: The results page if the inputs are valid, or an
+            invalid input page if the inputs are invalid.
+    """
 
     try:
         state.reactant1_mass = float(mass1)
@@ -173,7 +249,17 @@ def calculate(state: State, mass1: str,
 # RESULTS PAGE
 @route
 def results(state: State) -> Page:
-    """Displays the limiting reactant and calculated yields."""
+    """
+    Displays the limiting reactant and calculated yields.
+
+    Args:
+        state (State): The current state of the website containing
+            the most recent calculation.
+
+    Returns:
+        Page: The page displaying the reaction, limiting reactant,
+            theoretical yield, and percent yield.
+    """
     result = state.current_result
 
     return Page(state, [
@@ -193,7 +279,16 @@ def results(state: State) -> Page:
 # SAVE RESULT
 @route
 def save_result(state: State) -> Page:
-    """Saves the current calculation to the history list."""
+    """
+    Saves the current calculation to the history list.
+
+    Args:
+        state (State): The current state of the website containing
+            the current calculation and history list.
+
+    Returns:
+        Page: A confirmation page showing that the result was saved.
+    """
 
     state.history.append(state.current_result)
 
@@ -209,7 +304,17 @@ def save_result(state: State) -> Page:
 # HISTORY PAGE
 @route
 def history(state: State) -> Page:
-    """Displays all the calculations saved by the user."""
+    """
+    Displays all the calculations saved by the user.
+
+    Args:
+        state (State): The current state of the website containing
+            the list of saved calculations.
+
+    Returns:
+        Page: The page displaying all saved calculations and
+            buttons to clear history or return home.
+    """
     content = [Header("Calculation History")]
 
     if len(state.history) == 0:
@@ -232,7 +337,16 @@ def history(state: State) -> Page:
 # CLEAR HISTORY
 @route
 def clear_history(state: State) -> Page:
-    """Removes all saved calculations from the history list."""
+    """
+    Removes all saved calculations from the history list.
+
+    Args:
+        state (State): The current state of the website containing
+            the list of saved calculations.
+
+    Returns:
+        Page: The history page with no saved calculations.
+    """
     state.history = []
     return history(state)
 
